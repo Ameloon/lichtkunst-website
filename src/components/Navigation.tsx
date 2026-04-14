@@ -39,7 +39,7 @@ export function Navigation() {
             alt="Lichtkunst Festival Heidenheim"
             width={160}
             height={54}
-            className="relative z-10 transition-all duration-500 group-hover:brightness-125"
+            className="relative z-10 transition-all duration-500 group-hover:brightness-125 w-[120px] sm:w-[160px] h-auto"
             priority
           />
 {/* kein glow auf nav logo */}

@@ -294,7 +294,7 @@ export function ParticleHero() {
             alt="Lichtkunst Festival Heidenheim — Klick fuer Lichtpuls!"
             width={500}
             height={500}
-            className={`relative z-10 w-[320px] h-[320px] sm:w-[400px] sm:h-[400px] md:w-[480px] md:h-[480px] object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-transform duration-300 ${
+            className={`relative z-10 w-[200px] h-[200px] sm:w-[300px] sm:h-[300px] md:w-[400px] md:h-[400px] lg:w-[480px] lg:h-[480px] object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-transform duration-300 ${
               pulseActive ? "scale-95" : "hover:scale-[1.02]"
             }`}
             priority
@@ -313,7 +313,7 @@ export function ParticleHero() {
         <LichtPulseOverlay active={pulseActive} color={pulseColor} />
 
         {/* Subtitle — eine Zeile */}
-        <p className="font-[family-name:var(--font-display)] font-extrabold text-[var(--color-text)] text-sm sm:text-base md:text-lg tracking-[0.1em] uppercase mb-2 whitespace-nowrap">
+        <p className="font-[family-name:var(--font-display)] font-extrabold text-[var(--color-text)] text-xs sm:text-base md:text-lg tracking-[0.05em] sm:tracking-[0.1em] uppercase mb-2 text-center px-4">
           Installationen, Interaktivitaet & Sound
         </p>
         <p className="text-[var(--color-text-dim)] text-sm sm:text-base font-[family-name:var(--font-display)] font-semibold tracking-wide uppercase mb-3">
@@ -321,7 +321,7 @@ export function ParticleHero() {
         </p>
 
         {/* Datum */}
-        <p className="text-white text-2xl sm:text-3xl md:text-4xl font-[family-name:var(--font-display)] font-extrabold tracking-wide mb-10">
+        <p className="text-white text-lg sm:text-2xl md:text-4xl font-[family-name:var(--font-display)] font-extrabold tracking-wide mb-6 sm:mb-10">
           24.04. &ndash; 02.05.2026
         </p>
 
@@ -342,8 +342,8 @@ export function ParticleHero() {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 animate-float">
+      {/* Scroll Indicator — hidden on mobile */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-3 animate-float">
         <span className="text-[var(--color-text-muted)] text-[10px] tracking-[0.3em] uppercase font-[family-name:var(--font-display)] font-bold">
           Entdecken
         </span>
