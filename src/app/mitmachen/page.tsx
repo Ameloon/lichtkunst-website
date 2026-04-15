@@ -55,18 +55,18 @@ const ROLES: Role[] = [
 
 export default function MitmachenPage() {
   return (
-    <div className="pt-28 pb-20 px-6">
-      <div className="mx-auto max-w-5xl">
+    <div className="pt-28 pb-20">
+      <div className="page-container">
         {/* Header */}
         <ScrollReveal>
-          <div className="text-center mb-16">
-            <p className="text-[var(--color-gold)] font-[family-name:var(--font-display)] text-xs tracking-[0.3em] uppercase mb-4">
+          <div className="mb-12">
+            <p className="text-[var(--color-gold)] font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.3em] uppercase mb-4">
               Werde Teil des Lichts
             </p>
-            <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
+            <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6">
               Mitmachen
             </h1>
-            <p className="text-[var(--color-text-dim)] text-lg max-w-xl mx-auto">
+            <p className="text-[var(--color-text-dim)] text-base max-w-2xl">
               Das Lichtkunst Festival lebt von seiner Community. Ob als
               Kuenstler*in, Helfer*in oder Partner — es gibt viele Wege
               mitzumachen.

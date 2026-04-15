@@ -8,8 +8,8 @@ import { usePathname } from "next/navigation";
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
   { href: "/programm", label: "Programm" },
-  { href: "/mitmachen", label: "Mitmachen" },
   { href: "/impressionen", label: "Impressionen" },
+  { href: "/mitmachen", label: "Mitmachen" },
 ];
 
 export function Navigation() {
