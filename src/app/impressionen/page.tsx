@@ -46,8 +46,10 @@ export default function ImpressionenPage() {
               Impressionen
             </h1>
             <p className="text-[var(--color-text-dim)] text-base max-w-2xl">
-              Ueber 30 Installationen verteilt auf das gesamte Schlossgelaende.
-              Entdecke Lichtkunst, Mapping, kinetische Bauten und Sound.
+              Impressionen der Installationen aus den letzten Editionen des
+              Lichtkunst Festivals. Von Mapping-Projektionen ueber kinetische
+              Bauten bis zu Sound & Licht — ein Rueckblick auf das was Schloss
+              Hellenstein bereits erleuchtet hat.
             </p>
           </div>
         </ScrollReveal>
