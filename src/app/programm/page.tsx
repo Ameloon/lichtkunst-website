@@ -2,120 +2,312 @@
 
 import { useState } from "react";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { InstallationCard } from "@/components/InstallationCard";
 
-const CATEGORIES = ["Alle", "Installation", "Mapping", "Kinetisch", "Sound & Licht"];
+interface ProgramItem {
+  time: string;
+  title: string;
+  location?: string;
+  highlight?: boolean;
+}
 
-const INSTALLATIONS = [
-  { title: "Lichtgewebe", artist: "Collectif Scale", category: "Installation", image: "/images/lkf-installation-1245.jpg", description: "Ein Netz aus Licht das den Raum zwischen den Mauern des Schlosses spannt." },
-  { title: "Prisma", artist: "Studio Drift", category: "Kinetisch", image: "/images/lkf-2024-samstag-83.jpg", description: "Kinetische Lichtstrukturen die auf Bewegung und Sound reagieren." },
-  { title: "Neonflux", artist: "Ryan P", category: "Mapping", image: "/images/lkf-2024-freitag-134.jpg", description: "Projection Mapping auf der Schlossfassade mit generativen Mustern." },
-  { title: "Spirale", artist: "Die Hirschfelds", category: "Installation", image: "/images/lkf-2024-samstag-99.jpg", description: "Eine begehbare Spirale aus LED-Streifen und Spiegelfolie." },
-  { title: "Resonanz", artist: "Anestis & Chris Becker", category: "Sound & Licht", image: "/images/lkf-2024-freitag-112.jpg", description: "Audio-reaktive Lichtinstallation die auf Umgebungsgeraeusche reagiert." },
-  { title: "Geometria", artist: "Monokrom", category: "Installation", image: "/images/lkf-2024-samstag-57.jpg", description: "Geometrische Lichtkoerper die im Innenhof des Schlosses schweben." },
-  { title: "Schattenwurf", artist: "Flow", category: "Installation", image: "/images/lkf-2024-samstag-41.jpg", description: "Schattenspiele mit beweglichen Lichtquellen und transparenten Objekten." },
-  { title: "Wellenmuster", artist: "Blend", category: "Mapping", image: "/images/lkf-2024-samstag-79.jpg", description: "Algorithmisch generierte Wellenmuster projiziert auf Wasserflaechen." },
-  { title: "Kristallraum", artist: "Quasispaghetti", category: "Kinetisch", image: "/images/lkf-2024-freitag-122.jpg", description: "Haengende Kristallstrukturen die Licht in Regenbogenfarben brechen." },
-  { title: "Feuerlinie", artist: "Baghira Drums", category: "Sound & Licht", image: "/images/lkf-2024-samstag-130.jpg", description: "Live-Percussion synchronisiert mit Feuer- und Lichteffekten." },
-  { title: "Nebelskulptur", artist: "Das Maer", category: "Installation", image: "/images/lkf-2024-freitag-143.jpg", description: "Skulpturale Nebelformationen illuminiert durch farbiges UV-Licht." },
-  { title: "Digitale Aura", artist: "Jonas Fritz", category: "Mapping", image: "/images/lkf-2024-freitag-153.jpg", description: "Interaktives Mapping das auf die Koerperbewegungen der Besucher reagiert." },
+interface Day {
+  date: string;
+  weekday: string;
+  title: string;
+  subtitle?: string;
+  opening: string;
+  ticket: string;
+  program: ProgramItem[];
+  lineup?: { stage: string; artists: string }[];
+  extra?: string;
+  noExhibition?: boolean;
+}
+
+const DAYS: Day[] = [
+  {
+    date: "24. April",
+    weekday: "Freitag",
+    title: "Vernissage",
+    opening: "19 &ndash; 24 Uhr",
+    ticket: "Tickets an der Abendkasse",
+    program: [
+      { time: "19:00 &ndash; 22:00", title: "Moritz Langmaier Trio", location: "Jazz" },
+      { time: "19:30 &ndash; 20:15", title: "Ansprache OB Salomo & 2Takt Kollektiv" },
+      { time: "21:00 &ndash; 21:30", title: "KOLLAGE KOLLECTIV", highlight: true },
+      { time: "21:00", title: "Fuehrung", location: "Treffpunkt vor der Schlosskirche" },
+    ],
+  },
+  {
+    date: "25. April",
+    weekday: "Samstag",
+    title: "Auftakt",
+    subtitle: "Auftakt Rave",
+    opening: "20 &ndash; 05 Uhr",
+    ticket: "18 EUR VVK / AK 20 EUR (Ab 18 Jahren, kein Muttizettel!)",
+    noExhibition: true,
+    program: [],
+    extra: "2 Indoor Floors",
+    lineup: [
+      { stage: "Marstall", artists: "DUMB `N BASS / VINNI5K / LORAW" },
+      { stage: "Schlosskirche", artists: "AMIE HOLD / SEXY SECCO SUNDAY / SAND J" },
+    ],
+  },
+  {
+    date: "26. April",
+    weekday: "Sonntag",
+    title: "Regulaer",
+    opening: "18 &ndash; 24 Uhr",
+    ticket: "Tickets an der Abendkasse",
+    program: [
+      { time: "20:00", title: "ObsydiAan Crew Dance Performance" },
+      { time: "20:30 &ndash; 22:30", title: "Duo Chat Noir", location: "Brunnengarten", highlight: true },
+      { time: "ca. 21:00", title: "Tanzperformance", location: "Obervogtaisaal" },
+      { time: "21:00", title: "Fuehrung", location: "Treffpunkt vor der Schlosskirche" },
+    ],
+  },
+  {
+    date: "27. April",
+    weekday: "Montag",
+    title: "Regulaer",
+    opening: "18 &ndash; 24 Uhr",
+    ticket: "Tickets am Eingang",
+    program: [
+      { time: "ca. 21:00", title: "Live Synth & Piano Jam", location: "Marstall" },
+      { time: "21:00", title: "Fuehrung", location: "Treffpunkt vor der Schlosskirche" },
+    ],
+  },
+  {
+    date: "28. April",
+    weekday: "Dienstag",
+    title: "Regulaer",
+    opening: "18 &ndash; 24 Uhr",
+    ticket: "Tickets am Eingang",
+    program: [
+      { time: "21:00", title: "Fuehrung", location: "Treffpunkt vor der Schlosskirche" },
+      { time: "ca. 21:00", title: "Live Synth & Piano Jam", location: "Marstall" },
+    ],
+  },
+  {
+    date: "29. April",
+    weekday: "Mittwoch",
+    title: "Regulaer",
+    opening: "18 &ndash; 24 Uhr",
+    ticket: "Tickets am Eingang",
+    program: [
+      { time: "21:00", title: "Fuehrung", location: "Treffpunkt vor der Schlosskirche" },
+      { time: "ca. 21:00", title: "Live Synth & Piano Jam", location: "Marstall" },
+    ],
+  },
+  {
+    date: "30. April",
+    weekday: "Donnerstag",
+    title: "Red Hot `n Blues",
+    opening: "18 &ndash; 24 Uhr",
+    ticket: "Tickets am Eingang",
+    program: [
+      { time: "18:30 &ndash; 22:30", title: "RED HOT `N BLUES", highlight: true },
+      { time: "20:30 &ndash; 21:00", title: "Tanzperformance", location: "Obervogtaisaal" },
+      { time: "21:00", title: "Fuehrung", location: "Treffpunkt vor der Schlosskirche" },
+    ],
+  },
+  {
+    date: "01. Mai",
+    weekday: "Freitag",
+    title: "Familientag",
+    opening: "12 &ndash; 24 Uhr",
+    ticket: "Tickets am Eingang",
+    program: [
+      { time: "14:00 &ndash; 15:00", title: "Fuehrung mit Kuno", location: "Treffpunkt vor der Schlosskirche" },
+      { time: "14:00 &ndash; 17:30", title: "Kaffee und Kuchen", location: "Schlossinnenhof" },
+      { time: "15:30 &ndash; 17:00", title: "Antoniuk live", location: "Brunnengarten" },
+      { time: "15:00 &ndash; 18:00", title: "Schwarzlicht Schminken", location: "vor dem Marstall" },
+      { time: "17:00 &ndash; 18:00", title: "Fuehrung mit Kuno", location: "Treffpunkt vor der Schlosskirche" },
+      { time: "18:00 &ndash; 20:00", title: "Kinder Schwarzlicht Disko", location: "Marstall", highlight: true },
+      { time: "19:30 &ndash; 22:30", title: "IKARUS live", location: "Brunnengarten", highlight: true },
+      { time: "20:00 &ndash; 21:00", title: "Ballontuehen", location: "vor der Schlosskirche" },
+      { time: "21:00 &ndash; 21:30", title: "Fuehrung", location: "Treffpunkt vor der Schlosskirche" },
+      { time: "21:00 &ndash; 23:00", title: "UV Seifenblasen Sandtogether e.V.", location: "Schlossinnenhof" },
+      { time: "21:00 &ndash; 21:30", title: "Pimento", location: "im Innenhof" },
+    ],
+  },
+  {
+    date: "02. Mai",
+    weekday: "Samstag",
+    title: "Rave",
+    opening: "19 &ndash; 05 Uhr",
+    ticket: "25 EUR VVK / 28 EUR Abendkasse (Ab 18 Jahren, kein Muttizettel!)",
+    noExhibition: true,
+    program: [],
+    extra: "2 Floors indoor / 1 Floor outdoor",
+    lineup: [
+      { stage: "Rittersaal", artists: "YANNEK MAUNZ B2B JONAS FRITZ / KONFUSIA" },
+      { stage: "Marstall", artists: "ZINI / ELOISA / QUASISPAGHETTI" },
+      { stage: "Schlosskirche", artists: "DANIEL PFISTERER / SUAY AENNA / ROB" },
+    ],
+  },
 ];
 
 export default function ProgrammPage() {
-  const [active, setActive] = useState("Alle");
-
-  const filtered =
-    active === "Alle"
-      ? INSTALLATIONS
-      : INSTALLATIONS.filter((i) => i.category === active);
+  const [activeDay, setActiveDay] = useState(0);
+  const day = DAYS[activeDay];
 
   return (
-    <div className="pt-28 pb-20 px-6">
-      <div className="mx-auto max-w-7xl">
+    <div className="pt-28 pb-20">
+      <div className="page-container">
         {/* Header */}
         <ScrollReveal>
-          <div className="text-center mb-16">
-            <p className="text-[var(--color-licht)] font-[family-name:var(--font-display)] text-xs tracking-[0.3em] uppercase mb-4">
+          <div className="mb-12">
+            <p className="text-[var(--color-licht)] font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.3em] uppercase mb-4">
               24. April &ndash; 02. Mai 2026
             </p>
-            <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
-              Programm & Kuenstler
+            <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6">
+              Programm
             </h1>
-            <p className="text-[var(--color-text-dim)] text-lg max-w-xl mx-auto">
-              Ueber 30 Installationen verteilt auf das gesamte Schlossgelaende.
-              Entdecke Lichtkunst, Mapping, kinetische Bauten und Sound.
+            <p className="text-[var(--color-text-dim)] text-base max-w-2xl">
+              Neun Tage Lichtkunst, Musik, Performance und Rave auf dem Schloss
+              Hellenstein. Waehle einen Tag um das Programm zu sehen.
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Filter */}
+        {/* Day Tabs */}
         <ScrollReveal delay={0.1}>
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
-            {CATEGORIES.map((cat) => (
+          <div className="flex gap-2 overflow-x-auto pb-4 mb-8 -mx-6 px-6 snap-x snap-mandatory">
+            {DAYS.map((d, i) => (
               <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-[family-name:var(--font-display)] tracking-wide uppercase transition-all duration-300 ${
-                  active === cat
+                key={d.date}
+                onClick={() => setActiveDay(i)}
+                className={`shrink-0 snap-start px-5 py-3 rounded-2xl font-[family-name:var(--font-display)] text-left transition-all duration-300 ${
+                  activeDay === i
                     ? "bg-[var(--color-licht)] text-white glow-licht"
                     : "glass text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
                 }`}
               >
-                {cat}
+                <div className="text-xs font-bold tracking-[0.15em] uppercase opacity-70">
+                  {d.weekday}
+                </div>
+                <div className="text-sm font-bold whitespace-nowrap">
+                  {d.date}
+                </div>
+                <div className={`text-xs mt-0.5 ${activeDay === i ? "text-white/80" : "text-[var(--color-licht)]"}`}>
+                  {d.title}
+                </div>
               </button>
             ))}
           </div>
         </ScrollReveal>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filtered.map((installation, i) => (
-            <ScrollReveal key={installation.title} delay={i * 0.05} direction="scale">
-              <InstallationCard {...installation} />
-            </ScrollReveal>
-          ))}
-        </div>
-
-        {/* Map Section */}
-        <ScrollReveal delay={0.2}>
-          <div className="mt-24 glass rounded-2xl p-8 md:p-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold mb-4">
-                  Festivalgelaende
-                </h3>
-                <p className="text-[var(--color-text-dim)] text-sm leading-relaxed mb-4">
-                  Alle Installationen befinden sich auf dem Gelaende des Schloss
-                  Hellenstein. Folge dem ausgeschilderten Rundgang oder entdecke
-                  auf eigene Faust.
-                </p>
-                <div className="flex flex-col gap-2 text-sm">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[var(--color-licht)]" />
-                    <span className="text-[var(--color-text-dim)]">Installationen</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[var(--color-teal)]" />
-                    <span className="text-[var(--color-text-dim)]">Sound Stages</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[var(--color-gold)]" />
-                    <span className="text-[var(--color-text-dim)]">Gastronomie</span>
-                  </div>
-                </div>
-              </div>
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-cover bg-center opacity-50"
-                  style={{ backgroundImage: "url(/images/schloss-drohne.jpg)" }}
-                />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="px-6 py-3 glass-strong rounded-full text-sm font-[family-name:var(--font-display)] tracking-wide uppercase text-[var(--color-teal)]">
-                    Interaktive Map kommt bald
-                  </span>
-                </div>
-              </div>
+        {/* Day Content */}
+        <ScrollReveal key={activeDay} delay={0.1}>
+          <div className="glass-strong rounded-2xl p-8 sm:p-12">
+            {/* Day Header */}
+            <div className="mb-8 pb-8 border-b border-white/5">
+              <p className="text-[var(--color-text-dim)] text-sm font-[family-name:var(--font-display)] font-bold tracking-wide uppercase mb-2">
+                {day.weekday}
+              </p>
+              <h2 className="font-[family-name:var(--font-display)] text-3xl sm:text-5xl md:text-6xl font-extrabold mb-2">
+                <span className="text-white">{day.date}</span>
+              </h2>
+              <h3 className="font-[family-name:var(--font-display)] text-2xl sm:text-4xl md:text-5xl font-extrabold italic text-[var(--color-licht)]">
+                {day.title}
+              </h3>
             </div>
+
+            {/* Opening */}
+            <div className="mb-8">
+              {day.noExhibition ? (
+                <p className="text-[var(--color-gold)] font-[family-name:var(--font-display)] font-bold uppercase tracking-wide text-lg">
+                  Heute keine regulaere Ausstellung!
+                </p>
+              ) : (
+                <>
+                  <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-licht)] mb-2">
+                    Regulaere Ausstellung
+                  </p>
+                  <p
+                    className="text-xl sm:text-2xl font-[family-name:var(--font-display)] font-extrabold mb-1"
+                    dangerouslySetInnerHTML={{ __html: day.opening }}
+                  />
+                  <p className="text-[var(--color-text-dim)] text-sm">{day.ticket}</p>
+                </>
+              )}
+            </div>
+
+            {/* Rave/Event Info */}
+            {day.noExhibition && (
+              <div className="mb-8">
+                <p className="font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-licht)] mb-3">
+                  {day.subtitle || day.title}
+                </p>
+                <p
+                  className="text-xl sm:text-2xl font-[family-name:var(--font-display)] font-extrabold mb-1"
+                  dangerouslySetInnerHTML={{ __html: day.opening }}
+                />
+                <p className="text-[var(--color-text-dim)] text-sm mb-1">{day.ticket}</p>
+                {day.extra && (
+                  <p className="text-[var(--color-teal)] text-sm font-bold">{day.extra}</p>
+                )}
+              </div>
+            )}
+
+            {/* Program */}
+            {day.program.length > 0 && (
+              <div className="mb-8">
+                <h4 className="font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-licht)] mb-4">
+                  Programm
+                </h4>
+                <div className="flex flex-col gap-3">
+                  {day.program.map((item, i) => (
+                    <div
+                      key={i}
+                      className={`grid grid-cols-[120px_1fr] sm:grid-cols-[180px_1fr] gap-4 py-3 border-b border-white/5 last:border-0 ${
+                        item.highlight ? "text-white" : ""
+                      }`}
+                    >
+                      <div
+                        className="text-sm sm:text-base font-[family-name:var(--font-display)] font-bold text-[var(--color-text-dim)]"
+                        dangerouslySetInnerHTML={{ __html: item.time }}
+                      />
+                      <div>
+                        <p
+                          className={`font-[family-name:var(--font-display)] font-extrabold text-base sm:text-lg ${
+                            item.highlight ? "text-[var(--color-licht)]" : "text-white"
+                          }`}
+                        >
+                          {item.title}
+                        </p>
+                        {item.location && (
+                          <p className="text-sm text-[var(--color-text-dim)]">
+                            {item.location}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Lineup */}
+            {day.lineup && (
+              <div>
+                <h4 className="font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.3em] uppercase text-[var(--color-licht)] mb-4">
+                  Lineup
+                </h4>
+                <div className="flex flex-col gap-4">
+                  {day.lineup.map((l, i) => (
+                    <div key={i}>
+                      <p className="font-[family-name:var(--font-display)] font-extrabold text-[var(--color-teal)] uppercase tracking-wide text-sm mb-1">
+                        {l.stage}
+                      </p>
+                      <p className="font-[family-name:var(--font-display)] font-bold text-white text-base sm:text-lg">
+                        {l.artists}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </ScrollReveal>
       </div>
