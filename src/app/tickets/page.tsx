@@ -31,7 +31,7 @@ type Ticket = {
 
 const TICKETS: Ticket[] = [
   {
-    name: "Tagesticket Ausstellung",
+    name: "Tagestickets Ausstellung",
     prices: [
       { primary: "0\u20AC", label: "Kinder bis 14 Jahre" },
       { primary: "5\u20AC", label: "Jugendliche 14-18 Jahre" },
@@ -40,7 +40,7 @@ const TICKETS: Ticket[] = [
     cta: { label: "Tickets nur an der Abendkasse", atDoorOnly: true },
   },
   {
-    name: "Mehrtagestickets",
+    name: "Mehrtagestickets Ausstellung",
     prices: [
       { primary: "18\u20AC", label: "2-Fach Ticket" },
       { primary: "25\u20AC*", label: "Full Week" },
