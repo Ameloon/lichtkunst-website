@@ -36,10 +36,10 @@ export function Navigation() {
         <Link href="/" className="group relative">
           <Image
             src="/images/logo-horizontal.png"
-            alt="Lichtkunst Festival Heidenheim"
+            alt="Lichtkunst Festival Heidenheim 2026 – Startseite"
             width={160}
             height={54}
-            className="relative z-10 transition-all duration-500 group-hover:brightness-125 w-[120px] sm:w-[160px] h-auto"
+            className="relative z-10 transition-all duration-500 group-hover:brightness-125 w-[84px] sm:w-[112px] h-auto"
             priority
           />
 {/* kein glow auf nav logo */}
@@ -107,10 +107,10 @@ export function Navigation() {
       {/* Mobile Menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-500 ${
-          mobileOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
+          mobileOpen ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="px-6 py-4 flex flex-col gap-2 bg-black/95">
+        <div className="px-6 py-4 flex flex-col gap-2 bg-black">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}
@@ -120,6 +120,12 @@ export function Navigation() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/kontakt"
+            className="py-3 text-lg font-[family-name:var(--font-display)] font-bold tracking-wide uppercase text-[var(--color-text-dim)] hover:text-[var(--color-licht)] transition-colors"
+          >
+            Kontakt
+          </Link>
           <Link
             href="/tickets"
             className="mt-2 py-3 px-6 rounded-full bg-[var(--color-licht)] text-white text-center font-[family-name:var(--font-display)] font-bold tracking-wide uppercase"

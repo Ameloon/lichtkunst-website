@@ -291,10 +291,10 @@ export function ParticleHero() {
         >
           <Image
             src="/images/logo-square.png"
-            alt="Lichtkunst Festival Heidenheim — Klick fuer Lichtpuls!"
+            alt="Lichtkunst Festival Heidenheim 2026 – Logo auf Schloss Hellenstein"
             width={500}
             height={500}
-            className={`relative z-10 w-[200px] h-[200px] sm:w-[300px] sm:h-[300px] md:w-[400px] md:h-[400px] lg:w-[480px] lg:h-[480px] object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-transform duration-300 ${
+            className={`relative z-10 w-[140px] h-[140px] sm:w-[210px] sm:h-[210px] md:w-[280px] md:h-[280px] lg:w-[336px] lg:h-[336px] object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.15)] transition-transform duration-300 ${
               pulseActive ? "scale-95" : "hover:scale-[1.02]"
             }`}
             priority
@@ -314,7 +314,7 @@ export function ParticleHero() {
 
         {/* Subtitle — eine Zeile */}
         <p className="font-[family-name:var(--font-display)] font-extrabold text-[var(--color-text)] text-xs sm:text-base md:text-lg tracking-[0.05em] sm:tracking-[0.1em] uppercase mb-2 text-center px-4">
-          Installationen, Interaktivitaet & Sound
+          Installationen, Interaktivität & Sound
         </p>
         <p className="text-[var(--color-text-dim)] text-sm sm:text-base font-[family-name:var(--font-display)] font-semibold tracking-wide uppercase mb-3">
           auf dem Schloss Hellenstein
@@ -342,15 +342,6 @@ export function ParticleHero() {
         </div>
       </div>
 
-      {/* Scroll Indicator — hidden on mobile */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-3 animate-float">
-        <span className="text-[var(--color-text-muted)] text-[10px] tracking-[0.3em] uppercase font-[family-name:var(--font-display)] font-bold">
-          Entdecken
-        </span>
-        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" className="text-[var(--color-licht)]">
-          <path d="M7.29 23.71a1 1 0 001.42 0l6.36-6.36a1 1 0 00-1.42-1.42L8 21.59l-5.65-5.66a1 1 0 00-1.42 1.42l6.36 6.36zM7 0v23h2V0H7z" fill="currentColor" opacity="0.6"/>
-        </svg>
-      </div>
     </section>
   );
 }

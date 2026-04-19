@@ -1,55 +1,92 @@
+import type { Metadata } from "next";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/JsonLd";
 
-const TICKETS = [
+export const metadata: Metadata = {
+  title: "Tickets – Tagestickets, Mehrtagespässe und Rave-Tickets",
+  description:
+    "Tickets für das Lichtkunst Festival Heidenheim 2026. Kinder frei, Jugendliche 5 EUR, Erwachsene 10 EUR. 2-Fach Ticket 18 EUR, Full Week 25 EUR. Auftakt & Finissage Rave mit Vorverkaufspreisen.",
+  alternates: { canonical: "/tickets" },
+  openGraph: {
+    title: "Tickets Lichtkunst Festival Heidenheim 2026",
+    description:
+      "Tagestickets ab 0 EUR (Kinder), Mehrtagestickets und Rave-Tickets für Auftakt (25.04) und Finissage (02.05).",
+    url: "/tickets",
+  },
+};
+
+type Price = {
+  primary: string;
+  secondary?: string;
+  label: string;
+};
+
+type Ticket = {
+  name: string;
+  prices: Price[];
+  footnote?: string;
+  cta: { label: string; href?: string; atDoorOnly?: boolean };
+  accent?: boolean;
+};
+
+const TICKETS: Ticket[] = [
   {
-    name: "Tagesticket",
-    price: "15",
-    features: [
-      "Zugang zu allen Installationen",
-      "Freier Rundgang",
-      "Musikalische Untermalung",
+    name: "Tagesticket Ausstellung",
+    prices: [
+      { primary: "0\u20AC", label: "Kinder bis 14 Jahre" },
+      { primary: "5\u20AC", label: "Jugendliche 14-18 Jahre" },
+      { primary: "10\u20AC", label: "Erwachsene ab 18 Jahren" },
     ],
-    accent: false,
+    cta: { label: "Tickets nur an der Abendkasse", atDoorOnly: true },
   },
   {
-    name: "Festivalpass",
-    price: "35",
-    features: [
-      "Alle 7 Tage Zugang",
-      "Alle Installationen",
-      "Exklusive Fuehrungen",
-      "Priority Einlass",
+    name: "Mehrtagestickets",
+    prices: [
+      { primary: "18\u20AC", label: "2-Fach Ticket" },
+      { primary: "25\u20AC*", label: "Full Week" },
     ],
+    footnote: "* Full Week: Ausgeschlossen Rave Veranstaltungen",
+    cta: { label: "Tickets nur an der Abendkasse", atDoorOnly: true },
+  },
+  {
+    name: "Rave Tickets",
+    prices: [
+      {
+        primary: "18\u20AC",
+        secondary: "20\u20AC Abendkasse",
+        label: "Auftakt Rave \u00B7 25. April",
+      },
+      {
+        primary: "25\u20AC",
+        secondary: "28\u20AC Abendkasse",
+        label: "Finissage Rave \u00B7 02. Mai",
+      },
+    ],
+    footnote: "Preise im Vorverkauf \u00B7 Ab 18 Jahren",
+    cta: {
+      label: "Zum Vorverkauf",
+      href: "https://tickets.lichtkunst-festival-heidenheim.de",
+    },
     accent: true,
-  },
-  {
-    name: "Familienticket",
-    price: "25",
-    features: [
-      "2 Erwachsene + bis zu 3 Kinder",
-      "Tagesticket",
-      "Kinder-Workshop Zugang",
-    ],
-    accent: false,
   },
 ];
 
 const FAQ = [
   {
     q: "Wann findet das Festival statt?",
-    a: "24. April bis 02. Mai 2026, taeglich ab Einbruch der Dunkelheit bis ca. 23 Uhr.",
+    a: "24. April bis 02. Mai 2026, täglich ab Einbruch der Dunkelheit bis ca. 23 Uhr.",
   },
   {
     q: "Wo findet das Festival statt?",
-    a: "Schloss Hellenstein, 89518 Heidenheim an der Brenz. Parkplaetze sind ausgeschildert.",
+    a: "Schloss Hellenstein, 89518 Heidenheim an der Brenz. Parkplätze sind ausgeschildert.",
   },
   {
     q: "Ist das Festival barrierefrei?",
-    a: "Wir bemuehen uns um groesste Barrierefreiheit. Einzelne Bereiche des Schlosses sind jedoch nur ueber Treppen erreichbar.",
+    a: "Wir bemühen uns um größte Barrierefreiheit. Einzelne Bereiche des Schlosses sind jedoch nur über Treppen erreichbar.",
   },
   {
     q: "Gibt es Gastronomie vor Ort?",
-    a: "Ja, diverse Food-Staende und eine Bar befinden sich auf dem Festivalgelaende.",
+    a: "Ja, diverse Food-Stände und eine Bar befinden sich auf dem Festivalgelände.",
   },
   {
     q: "Sind Hunde erlaubt?",
@@ -60,6 +97,13 @@ const FAQ = [
 export default function TicketsPage() {
   return (
     <div className="pt-28 pb-20 px-6">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Start", url: "/" },
+          { name: "Tickets", url: "/tickets" },
+        ]}
+      />
+      <FaqJsonLd items={FAQ} />
       <div className="mx-auto max-w-5xl">
         {/* Header */}
         <ScrollReveal>
@@ -74,53 +118,74 @@ export default function TicketsPage() {
         </ScrollReveal>
 
         {/* Ticket Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 items-stretch">
           {TICKETS.map((t, i) => (
             <ScrollReveal key={t.name} delay={i * 0.1} direction="scale">
               <div
                 className={`rounded-2xl p-8 h-full flex flex-col ${
                   t.accent
-                    ? "glass-strong border border-[var(--color-licht)] border-opacity-30 glow-licht"
+                    ? "glass-strong border border-[var(--color-licht)] border-opacity-50 glow-licht-pulse"
                     : "glass"
                 }`}
               >
                 {t.accent && (
                   <span className="self-start px-3 py-1 rounded-full bg-[var(--color-licht)] text-white text-[10px] font-[family-name:var(--font-display)] tracking-[0.15em] uppercase mb-4">
-                    Empfohlen
+                    Vorverkauf
                   </span>
                 )}
-                <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold mb-2">
+
+                <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold mb-6">
                   {t.name}
                 </h3>
-                <div className="flex items-baseline gap-1 mb-6">
-                  <span className="font-[family-name:var(--font-display)] text-4xl font-bold">
-                    {t.price}
-                  </span>
-                  <span className="text-[var(--color-text-dim)] text-sm">&euro;</span>
-                </div>
-                <ul className="flex-1 flex flex-col gap-3 mb-8">
-                  {t.features.map((f) => (
+
+                <ul className="flex flex-col gap-4 mb-4">
+                  {t.prices.map((p) => (
                     <li
-                      key={f}
-                      className="flex items-start gap-2 text-sm text-[var(--color-text-dim)]"
+                      key={p.label}
+                      className="flex flex-col gap-0.5"
                     >
-                      <span className="text-[var(--color-teal)] mt-0.5">&#10003;</span>
-                      {f}
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <span className="font-[family-name:var(--font-display)] text-2xl font-bold text-white leading-none">
+                          {p.primary}
+                        </span>
+                        {p.secondary && (
+                          <span className="text-xs text-[var(--color-text-muted)] font-[family-name:var(--font-display)]">
+                            {p.secondary}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-sm text-[var(--color-text-dim)]">
+                        {p.label}
+                      </span>
                     </li>
                   ))}
                 </ul>
-                <a
-                  href="https://tickets.lichtkunst-festival-heidenheim.de"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`block text-center py-3 rounded-full font-[family-name:var(--font-display)] text-sm font-medium tracking-wide uppercase transition-all duration-300 ${
-                    t.accent
-                      ? "bg-[var(--color-licht)] text-white hover:bg-[var(--color-licht-glow)]"
-                      : "border border-[var(--color-glass-border)] text-[var(--color-text-dim)] hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
-                  }`}
-                >
-                  Ticket kaufen
-                </a>
+
+                {t.footnote && (
+                  <p className="text-[11px] text-[var(--color-text-muted)] leading-relaxed mb-6 italic">
+                    {t.footnote}
+                  </p>
+                )}
+
+                <div className="mt-auto pt-4">
+                  {t.cta.atDoorOnly ? (
+                    <div
+                      className="block text-center py-3 px-4 rounded-full font-[family-name:var(--font-display)] text-xs sm:text-sm font-medium tracking-wide uppercase border border-[var(--color-glass-border)] text-[var(--color-text-dim)] cursor-default"
+                      aria-label={t.cta.label}
+                    >
+                      {t.cta.label}
+                    </div>
+                  ) : (
+                    <a
+                      href={t.cta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-center py-3 rounded-full font-[family-name:var(--font-display)] text-sm font-medium tracking-wide uppercase transition-all duration-300 bg-[var(--color-licht)] text-white hover:bg-[var(--color-licht-glow)]"
+                    >
+                      {t.cta.label}
+                    </a>
+                  )}
+                </div>
               </div>
             </ScrollReveal>
           ))}
@@ -132,7 +197,7 @@ export default function TicketsPage() {
         <div className="mt-24">
           <ScrollReveal>
             <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold text-center mb-12">
-              Haeufige Fragen
+              Häufige Fragen
             </h2>
           </ScrollReveal>
 

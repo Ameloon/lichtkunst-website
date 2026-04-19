@@ -88,6 +88,18 @@ body {
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
 
+@keyframes glow-pulse-licht {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(205, 84, 155, 0.3), 0 0 60px rgba(205, 84, 155, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(205, 84, 155, 0.65), 0 0 120px rgba(205, 84, 155, 0.3);
+  }
+}
+.glow-licht-pulse {
+  animation: glow-pulse-licht 2.8s ease-in-out infinite;
+}
+
 .shimmer-text {
   background: linear-gradient(90deg, var(--color-text) 0%, var(--color-licht) 50%, var(--color-text) 100%);
   background-size: 200% auto;

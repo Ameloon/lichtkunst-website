@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
+
+export const metadata: Metadata = {
+  title: "Mitmachen – Helfer*in, Sponsor oder Künstler werden",
+  description:
+    "Werde Teil des Lichtkunst Festivals Heidenheim: als Helfer*in, Partner oder Sponsor. Freier Eintritt für Helfer*innen, Sponsorship-Pakete und Netzwerk-Events.",
+  alternates: { canonical: "/mitmachen" },
+};
 
 interface Role {
   title: string;
@@ -12,7 +21,7 @@ interface Role {
 
 const ROLES: Role[] = [
   {
-    title: "Kuenstler*in",
+    title: "Künstler*in",
     icon: "◈",
     desc: "Du arbeitest mit Licht, Mapping, kinetischen Installationen oder Sound?",
     details: [
@@ -30,9 +39,9 @@ const ROLES: Role[] = [
     icon: "★",
     desc: "Support das Festival und erhalte freien Eintritt. Von Aufbau bis Einlass — wir brauchen dich.",
     details: [
-      "Freier/verguenstigter Eintritt",
+      "Freier/vergünstigter Eintritt",
       "Festival T-Shirt",
-      "Getraenke & Verpflegung",
+      "Getränke & Verpflegung",
       "Flexible Schichten",
     ],
     cta: "Als Helfer*in anmelden",
@@ -41,7 +50,7 @@ const ROLES: Role[] = [
   {
     title: "Partner / Sponsor",
     icon: "◆",
-    desc: "Unterstuetze das Lichtkunst Festival als Sponsor oder Kooperationspartner.",
+    desc: "Unterstütze das Lichtkunst Festival als Sponsor oder Kooperationspartner.",
     details: [
       "Logo-Platzierung vor Ort & online",
       "VIP-Zugang",
@@ -56,6 +65,12 @@ const ROLES: Role[] = [
 export default function MitmachenPage() {
   return (
     <div className="pt-28 pb-20">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Start", url: "/" },
+          { name: "Mitmachen", url: "/mitmachen" },
+        ]}
+      />
       <div className="page-container">
         {/* Header */}
         <ScrollReveal>
@@ -68,7 +83,7 @@ export default function MitmachenPage() {
             </h1>
             <p className="text-[var(--color-text-dim)] text-base max-w-2xl">
               Das Lichtkunst Festival lebt von seiner Community. Ob als
-              Kuenstler*in, Helfer*in oder Partner — es gibt viele Wege
+              Künstler*in, Helfer*in oder Partner — es gibt viele Wege
               mitzumachen.
             </p>
           </div>

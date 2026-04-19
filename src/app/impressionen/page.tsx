@@ -1,83 +1,83 @@
-"use client";
-
-import { useState } from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { InstallationCard } from "@/components/InstallationCard";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
-const CATEGORIES = ["Alle", "Installation", "Mapping", "Kinetisch", "Sound & Licht"];
+export const metadata: Metadata = {
+  title: "Impressionen – Rückblick vergangener Editionen",
+  description:
+    "Impressionen und Fotografien aus den letzten Editionen des Lichtkunst Festivals Heidenheim. Ein visueller Rückblick auf Installationen, Mapping und Sound-Performances auf Schloss Hellenstein.",
+  alternates: { canonical: "/impressionen" },
+  openGraph: {
+    title: "Impressionen – Lichtkunst Festival Heidenheim",
+    description:
+      "Rückblick auf vergangene Editionen: Fotos von Installationen, Künstlern und Performances auf Schloss Hellenstein.",
+    url: "/impressionen",
+  },
+};
 
-const INSTALLATIONS = [
-  { title: "Lichtgewebe", artist: "Collectif Scale", category: "Installation", image: "/images/lkf-installation-1245.jpg", description: "Ein Netz aus Licht das den Raum zwischen den Mauern spannt." },
-  { title: "Prisma", artist: "Studio Drift", category: "Kinetisch", image: "/images/lkf-2024-samstag-83.jpg", description: "Kinetische Lichtstrukturen die auf Bewegung reagieren." },
-  { title: "Neonflux", artist: "Ryan P", category: "Mapping", image: "/images/lkf-2024-freitag-134.jpg", description: "Projection Mapping auf der Schlossfassade." },
-  { title: "Spirale", artist: "Die Hirschfelds", category: "Installation", image: "/images/lkf-2024-samstag-99.jpg", description: "Begehbare Spirale aus LED-Streifen und Spiegelfolie." },
-  { title: "Resonanz", artist: "Anestis & Chris Becker", category: "Sound & Licht", image: "/images/lkf-2024-freitag-112.jpg", description: "Audio-reaktive Lichtinstallation." },
-  { title: "Geometria", artist: "Monokrom", category: "Installation", image: "/images/lkf-2024-samstag-57.jpg", description: "Geometrische Lichtkoerper im Innenhof." },
-  { title: "Schattenwurf", artist: "Flow", category: "Installation", image: "/images/lkf-2024-samstag-41.jpg", description: "Schattenspiele mit beweglichen Lichtquellen." },
-  { title: "Wellenmuster", artist: "Blend", category: "Mapping", image: "/images/lkf-2024-samstag-79.jpg", description: "Algorithmische Wellenmuster auf Wasserflaechen." },
-  { title: "Kristallraum", artist: "Quasispaghetti", category: "Kinetisch", image: "/images/lkf-2024-freitag-122.jpg", description: "Haengende Kristallstrukturen brechen Licht." },
-  { title: "Feuerlinie", artist: "Baghira Drums", category: "Sound & Licht", image: "/images/lkf-2024-samstag-130.jpg", description: "Live-Percussion mit Feuer- und Lichteffekten." },
-  { title: "Nebelskulptur", artist: "Das Maer", category: "Installation", image: "/images/lkf-2024-freitag-143.jpg", description: "Nebelformationen illuminiert durch UV-Licht." },
-  { title: "Digitale Aura", artist: "Jonas Fritz", category: "Mapping", image: "/images/lkf-2024-freitag-153.jpg", description: "Interaktives Mapping reagiert auf Koerperbewegungen." },
-  { title: "Lichtturm", artist: "Harry Ken", category: "Installation", image: "/images/lkf-2024-samstag-102.jpg", description: "Vertikale Lichtsaeule im Schlosshof." },
-  { title: "Photon", artist: "Hegger", category: "Kinetisch", image: "/images/lkf-2024-samstag-159.jpg", description: "Rotierende Lichtkoerper erzeugen Moire-Muster." },
-  { title: "Frequenz", artist: "Miss Evoice", category: "Sound & Licht", image: "/images/lkf-2024-freitag-104.jpg", description: "Stimmreaktive Lichtinstallation." },
-  { title: "Reflektion", artist: "Riekadelic", category: "Installation", image: "/images/lkf-installation-1233.jpg", description: "Spiegel und Licht erzeugen unendliche Raeume." },
+const IMAGES: { src: string; alt: string }[] = [
+  { src: "/images/lkf-installation-1245.jpg", alt: "Leuchtende Lichtinstallation im Innenhof Schloss Hellenstein – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-83.jpg", alt: "Besucher vor kinetischer Lichtinstallation – Lichtkunst Festival Heidenheim 2024" },
+  { src: "/images/lkf-2024-freitag-134.jpg", alt: "Projektion Mapping auf Schlossfassade – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-99.jpg", alt: "Begehbare Lichtspirale aus LEDs – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-freitag-112.jpg", alt: "Audio-reaktive Lichtinstallation bei Nacht – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-57.jpg", alt: "Geometrische Lichtkörper im Schlossinnenhof – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-41.jpg", alt: "Schattenspiel mit bewegten Lichtquellen – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-79.jpg", alt: "Wellenprojektionen auf Wasserfläche – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-freitag-122.jpg", alt: "Hängende Kristallstruktur mit Lichtbrechung – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-130.jpg", alt: "Live-Performance mit Feuer- und Lichteffekten – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-freitag-143.jpg", alt: "UV-Nebel-Installation bei Nacht – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-freitag-153.jpg", alt: "Interaktive Mapping-Installation reagiert auf Bewegung – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-102.jpg", alt: "Vertikale Lichtsäule im Schlosshof – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-samstag-159.jpg", alt: "Rotierende Lichtkörper mit Moire-Effekt – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-2024-freitag-104.jpg", alt: "Stimmreaktive Licht-Installation – Lichtkunst Festival Heidenheim" },
+  { src: "/images/lkf-installation-1233.jpg", alt: "Spiegel- und Licht-Installation erzeugt unendliche Räume – Lichtkunst Festival Heidenheim" },
 ];
 
 export default function ImpressionenPage() {
-  const [active, setActive] = useState("Alle");
-
-  const filtered =
-    active === "Alle"
-      ? INSTALLATIONS
-      : INSTALLATIONS.filter((i) => i.category === active);
-
   return (
     <div className="pt-28 pb-20">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Start", url: "/" },
+          { name: "Impressionen", url: "/impressionen" },
+        ]}
+      />
       <div className="page-container">
         {/* Header */}
         <ScrollReveal>
           <div className="mb-12">
             <p className="text-[var(--color-teal)] font-[family-name:var(--font-display)] text-xs font-bold tracking-[0.3em] uppercase mb-4">
-              Rueckblick
+              Rückblick
             </p>
             <h1 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6">
               Impressionen
             </h1>
             <p className="text-[var(--color-text-dim)] text-base max-w-2xl">
-              Impressionen der Installationen aus den letzten Editionen des
-              Lichtkunst Festivals. Von Mapping-Projektionen ueber kinetische
-              Bauten bis zu Sound & Licht — ein Rueckblick auf das was Schloss
-              Hellenstein bereits erleuchtet hat.
+              Impressionen aus den letzten Editionen des Lichtkunst Festivals —
+              ein Rückblick auf das, was Schloss Hellenstein bereits
+              erleuchtet hat.
             </p>
-          </div>
-        </ScrollReveal>
-
-        {/* Filter */}
-        <ScrollReveal delay={0.1}>
-          <div className="flex flex-wrap gap-2 mb-12">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={`px-5 py-2 rounded-full text-sm font-[family-name:var(--font-display)] font-bold tracking-wide uppercase transition-all duration-300 ${
-                  active === cat
-                    ? "bg-[var(--color-licht)] text-white glow-licht"
-                    : "glass text-[var(--color-text-dim)] hover:text-[var(--color-text)]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
           </div>
         </ScrollReveal>
 
         {/* Grid */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          {filtered.map((installation, i) => (
-            <ScrollReveal key={installation.title} delay={i * 0.04} direction="scale">
-              <InstallationCard {...installation} />
+          {IMAGES.map((img, i) => (
+            <ScrollReveal key={img.src} delay={Math.min(i * 0.04, 0.3)} direction="scale">
+              <figure className="group relative aspect-square rounded-2xl overflow-hidden">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading={i < 4 ? "eager" : "lazy"}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                <figcaption className="sr-only">{img.alt}</figcaption>
+              </figure>
             </ScrollReveal>
           ))}
         </div>
