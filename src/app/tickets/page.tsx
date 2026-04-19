@@ -118,7 +118,7 @@ export default function TicketsPage() {
         </ScrollReveal>
 
         {/* Ticket Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 items-stretch">
           {TICKETS.map((t, i) => (
             <ScrollReveal key={t.name} delay={i * 0.1} direction="scale">
               <div
@@ -190,6 +190,27 @@ export default function TicketsPage() {
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Sternschnuppen Ticket - ermäßigt, nur Ausstellungen */}
+        <ScrollReveal>
+          <div className="glass rounded-xl px-5 py-4 mb-24 border border-[var(--color-glass-border)]">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+              <div className="flex items-baseline gap-3 shrink-0">
+                <span className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--color-licht)] leading-none">
+                  5&#8364;
+                </span>
+                <span className="font-[family-name:var(--font-display)] text-sm font-semibold text-white">
+                  Sternschnuppen Ticket
+                </span>
+              </div>
+              <p className="text-[11px] sm:text-xs text-[var(--color-text-dim)] leading-relaxed flex-1">
+                Ermäßigt für Rentner 65+, Menschen mit Behinderung (Begleitperson frei),
+                Förderpass-Nutzer Heidenheim &amp; Asylsuchende · Nachweis an der Abendkasse ·
+                <span className="text-[var(--color-text-muted)] italic"> Gilt nur für Ausstellungen, nicht für Raves.</span>
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
 
         <div className="section-divider" />
 
