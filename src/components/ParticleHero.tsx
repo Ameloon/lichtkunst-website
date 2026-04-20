@@ -55,9 +55,9 @@ export function ParticleHero() {
     video.loop = true;
     video.playsInline = true;
     video.preload = "auto";
-    video.oncanplaythrough = () => {
+    video.onloadeddata = () => {
       videoReadyRef.current = true;
-      video.play();
+      video.play().catch(() => {});
     };
     videoRef.current = video;
 
