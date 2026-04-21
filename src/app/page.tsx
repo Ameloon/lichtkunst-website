@@ -106,19 +106,14 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
             {SPONSORS.map((s, i) => (
               <ScrollReveal key={s.name} delay={i * 0.1}>
-                <div className="flex flex-col items-center gap-4">
-                  <div className="h-28 flex items-center justify-center">
-                    <Image
-                      src={s.logo}
-                      alt={`${s.name} – Sponsor Lichtkunst Festival Heidenheim 2026`}
-                      width={300}
-                      height={120}
-                      className="max-h-24 w-auto object-contain opacity-80 hover:opacity-100 hover:scale-125 transition-all duration-300"
-                    />
-                  </div>
-                  <span className="text-xs text-[var(--color-text-muted)] font-[family-name:var(--font-display)]">
-                    {s.name}
-                  </span>
+                <div className="flex items-center justify-center h-28">
+                  <Image
+                    src={s.logo}
+                    alt={`${s.name} – Sponsor Lichtkunst Festival Heidenheim 2026`}
+                    width={300}
+                    height={120}
+                    className="max-h-24 w-auto object-contain opacity-80 hover:opacity-100 hover:scale-125 transition-all duration-300"
+                  />
                 </div>
               </ScrollReveal>
             ))}

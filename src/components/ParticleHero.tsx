@@ -282,7 +282,7 @@ export function ParticleHero() {
         className="absolute inset-0 z-0"
       />
 
-      <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
+      <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 pt-20 pb-6 text-center">
         {/* Logo as Hero — KLICKBAR mit Lichtpuls */}
         <div
           className="relative mb-8 clickable"

@@ -42,10 +42,10 @@ const TICKETS: Ticket[] = [
   {
     name: "Mehrtagestickets Ausstellung",
     prices: [
-      { primary: "18\u20AC", label: "2-Fach Ticket" },
+      { primary: "18\u20AC*", label: "2-Fach Ticket" },
       { primary: "25\u20AC*", label: "Full Week" },
     ],
-    footnote: "* Full Week: Ausgeschlossen Rave Veranstaltungen",
+    footnote: "* Ausgeschlossen Rave Veranstaltungen",
     cta: { label: "Tickets nur an der Abendkasse", atDoorOnly: true },
   },
   {
