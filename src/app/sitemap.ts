@@ -14,3 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/impressum`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
 }
+
+export const dynamic = "force-static";
